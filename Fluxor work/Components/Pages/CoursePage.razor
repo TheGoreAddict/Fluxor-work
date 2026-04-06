@@ -1,0 +1,43 @@
+@page "/courses"
+@using Fluxor_work.Data.models.ReadOnly
+
+@inject IRepo MockRepo
+
+<div class="card">
+    <div class="card-header">
+        <h3>Courses</h3>
+    </div>
+    <div class="card-body">
+        @if (_courses == null || _courses.Count == 0)
+        {
+            <p>No courses found.</p>
+        }
+        else
+        {
+            <div class="row">
+                @foreach (var course in _courses)
+                {
+                    <div class="col-md-4 mb-3">
+                        <a class="text-decoration-none text-dark" href="@($"/courses/{course.Id}/collections")">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">@course.CourseName</h5>
+                                    <p class="card-text">@($"{course.Collections.Count} collections")</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private IReadOnlyList<Course>? _courses;
+
+    protected override void OnInitialized()
+    {
+        _courses = MockRepo.GetAllCourses();
+    }
+}
